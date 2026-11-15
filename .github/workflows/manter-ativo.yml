@@ -1,0 +1,22 @@
+name: Manter agendador ativo
+
+# O GitHub desliga agendamentos de repositório público sem atividade por 60 dias.
+# Um commit vazio por mês evita isso.
+on:
+  schedule:
+    - cron: "0 12 1 * *"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+jobs:
+  manter:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - run: |
+          git config user.name "agendador"
+          git config user.email "agendador@users.noreply.github.com"
+          git commit --allow-empty -m "manter agendador ativo"
+          git push
